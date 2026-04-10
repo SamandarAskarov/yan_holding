@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAN Holding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================
+       CSS CUSTOM PROPERTIES
+    =========================== */
+    :root {
+      --black: #0a0a0b;
+      --dark: #111114;
+      --dark-2: #1a1a1f;
+      --gray-1: #2e2e35;
+      --gray-2: #5a5a6a;
+      --gray-3: #8888a0;
+      --gray-4: #b8b8cc;
+      --gray-5: #e8e8f0;
+      --white: #ffffff;
+      --off-white: #f7f7fb;
+
+      --accent-1: #5b6bff;
+      --accent-2: #9b5bff;
+      --accent-gold: #c9a84c;
+      --accent-gold-light: #e8c96c;
+
+      --grad-primary: linear-gradient(135deg, #5b6bff 0%, #9b5bff 100%);
+      --grad-gold: linear-gradient(135deg, #c9a84c 0%, #e8c96c 60%, #c9a84c 100%);
+      --grad-subtle: linear-gradient(180deg, #f7f7fb 0%, #ffffff 100%);
+
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.10);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.14);
+      --shadow-glow: 0 0 60px rgba(91, 107, 255, 0.18);
+
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+      --container: 1200px;
+      --nav-h: 72px;
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul, ol { list-style: none; }
+
+    /* ===========================
+       UTILITY CLASSES
+    =========================== */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 20px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--grad-primary);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .section-title .grad {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-2);
+      max-width: 560px;
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    /* Fade-in reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ===========================
+       NAVIGATION
+    =========================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(91,107,255,0.35);
+    }
+
+    .nav-logo-mark svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .nav-logo-text span {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-1);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--black);
+      background: var(--gray-5);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--gray-5);
+      border-radius: 10px;
+      padding: 3px;
+      margin-left: 8px;
+    }
+
+    .lang-btn {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      color: var(--gray-2);
+      transition: var(--transition);
+      letter-spacing: 0.04em;
+    }
+
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lang-btn:hover:not(.active) {
+      color: var(--black);
+    }
+
+    /* CTA Nav Button */
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--black);
+      color: var(--white) !important;
+      padding: 9px 20px !important;
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+      transition: var(--transition) !important;
+      margin-left: 8px;
+    }
+
+    .nav-cta:hover {
+      background: var(--gray-1) !important;
+      background: none !important;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.20);
+      background: var(--gray-1) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      padding: 20px 24px 32px;
+      border-bottom: 1px solid var(--gray-5);
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--dark);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .mobile-nav a:hover { background: var(--gray-5); }
+
+    .mobile-lang {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-5);
+    }
+
+    .mobile-lang .lang-btn {
+      background: var(--gray-5);
+      border-radius: 8px;
+      padding: 8px 16px;
+    }
+
+    .mobile-lang .lang-btn.active {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* ===========================
+       HERO SECTION
+    =========================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--nav-h);
+      background: var(--white);
+    }
+
+    /* Decorative background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+    }
+
+    .hero-bg-orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(91,107,255,0.4) 0%, transparent 70%);
+      top: -150px;
+      right: -100px;
+    }
+
+    .hero-bg-orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(155,91,255,0.3) 0%, transparent 70%);
+      bottom: 50px;
+      left: -50px;
+    }
+
+    .hero-bg-orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+      top: 50%;
+      left: 40%;
+    }
+
+    /* Grid lines decoration */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(91,107,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91,107,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 840px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 6px;
+      background: rgba(91,107,255,0.08);
+      border: 1px solid rgba(91,107,255,0.2);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-1);
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.8s ease both;
+    }
+
+    .hero-badge-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge-dot svg {
+      width: 12px;
+      height: 12px;
+      fill: white;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin-bottom: 24px;
+      animation: fadeSlideDown 0.8s 0.1s ease both;
+    }
+
+    .hero-title .line-grad {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title .line-gold {
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--gray-2);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-weight: 300;
+      animation: fadeSlideDown 0.8s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: fadeSlideDown 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 32px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.20);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.25);
+      background: var(--dark-2);
+    }
+
+    .btn-primary svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover svg { transform: translateX(3px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 32px;
+      background: transparent;
+      color: var(--dark);
+      border: 1.5px solid var(--gray-4);
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gray-2);
+      background: var(--gray-5);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 32px;
+      background: var(--grad-primary);
+      color: var(--white);
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(91,107,255,0.35);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(91,107,255,0.45);
+    }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--gray-5);
+      animation: fadeSlideDown 0.8s 0.4s ease both;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-item {}
+
+    .hero-stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .hero-stat-number .plus {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-stat-label {
+      font-size: 0.85rem;
+      color: var(--gray-3);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    /* Hero scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll-text {
+      font-size: 0.75rem;
+      color: var(--gray-3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .hero-scroll-line {
+      width: 1.5px;
+      height: 32px;
+      background: linear-gradient(to bottom, var(--gray-3), transparent);
+      border-radius: 2px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===========================
+       ABOUT SECTION
+    =========================== */
+    #about {
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-main {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-card-accent {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: var(--grad-primary);
+      border-radius: var(--radius-xl);
+      bottom: -30px;
+      right: -30px;
+      z-index: 1;
+      opacity: 0.12;
+      filter: blur(2px);
+    }
+
+    .about-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .about-icon-item {
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .about-icon-item:hover { transform: scale(1.06); }
+
+    .about-icon-item.blue { background: rgba(91,107,255,0.10); }
+    .about-icon-item.purple { background: rgba(155,91,255,0.10); }
+    .about-icon-item.gold { background: rgba(201,168,76,0.12); }
+    .about-icon-item.green { background: rgba(34,197,94,0.10); }
+    .about-icon-item.pink { background: rgba(236,72,153,0.10); }
+    .about-icon-item.teal { background: rgba(20,184,166,0.10); }
+
+    .about-card-stat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+    }
+
+    .about-card-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-card-stat-label {
+      font-size: 0.85rem;
+      color: var(--gray-2);
+      line-height: 1.4;
+    }
+
+    .about-text .section-subtitle {
+      max-width: 100%;
+    }
+
+    .about-features {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .about-feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--off-white);
+      border: 1px solid var(--gray-5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .about-feature-item:hover .about-feature-icon {
+      background: rgba(91,107,255,0.1);
+      border-color: rgba(91,107,255,0.2);
+    }
+
+    .about-feature-content h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+
+    .about-feature-content p {
+      font-size: 0.875rem;
+      color: var(--gray-2);
+      line-height: 1.6;
+    }
+
+    /* ===========================
+       PROJECTS SECTION
+    =========================== */
+    #projects {
+      background: var(--white);
+    }
+
+    .projects-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .projects-header .section-subtitle {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--gray-5);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad-primary);
+      opacity: 0;
+      transition: var(--transition);
+      border-radius: inherit;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: transparent;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card:hover::before { opacity: 0.03; }
+
+    .project-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .project-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .project-card:hover .project-icon { transform: scale(1.1) rotate(-3deg); }
+
+    .project-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-3);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .project-card:hover .project-arrow {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+      transform: rotate(-45deg);
+    }
+
+    .project-arrow svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--gray-2);
+      line-height: 1.65;
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(91,107,255,0.08);
+      color: var(--accent-1);
+    }
+
+    /* Project card color variants */
+    .pc-blue   .project-icon { background: rgba(91,107,255,0.12); }
+    .pc-purple .project-icon { background: rgba(155,91,255,0.12); }
+    .pc-gold   .project-icon { background: rgba(201,168,76,0.12); }
+    .pc-green  .project-icon { background: rgba(34,197,94,0.12); }
+    .pc-pink   .project-icon { background: rgba(236,72,153,0.12); }
+    .pc-teal   .project-icon { background: rgba(20,184,166,0.12); }
+    .pc-red    .project-icon { background: rgba(239,68,68,0.12); }
+    .pc-orange .project-icon { background: rgba(249,115,22,0.12); }
+    .pc-indigo .project-icon { background: rgba(99,102,241,0.12); }
+    .pc-sky    .project-icon { background: rgba(14,165,233,0.12); }
+
+    .pc-blue   .project-tag { background: rgba(91,107,255,0.08); color: #5b6bff; }
+    .pc-purple .project-tag { background: rgba(155,91,255,0.08); color: #9b5bff; }
+    .pc-gold   .project-tag { background: rgba(201,168,76,0.10); color: #b8922a; }
+    .pc-green  .project-tag { background: rgba(34,197,94,0.08); color: #16a34a; }
+    .pc-pink   .project-tag { background: rgba(236,72,153,0.08); color: #db2777; }
+    .pc-teal   .project-tag { background: rgba(20,184,166,0.08); color: #0f766e; }
+    .pc-red    .project-tag { background: rgba(239,68,68,0.08); color: #dc2626; }
+    .pc-orange .project-tag { background: rgba(249,115,22,0.08); color: #ea580c; }
+    .pc-indigo .project-tag { background: rgba(99,102,241,0.08); color: #4f46e5; }
+    .pc-sky    .project-tag { background: rgba(14,165,233,0.08); color: #0284c7; }
+
+    /* ===========================
+       ADVANTAGES SECTION
+    =========================== */
+    #advantages {
+      background: var(--black);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #advantages .section-label { color: rgba(255,255,255,0.5); }
+    #advantages .section-label::before { background: rgba(255,255,255,0.3); }
+    #advantages .section-title { color: var(--white); }
+
+    .adv-bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .adv-bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(91,107,255,0.15) 0%, transparent 60%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .advantages-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .advantages-header {
+      margin-bottom: 60px;
+    }
+
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .adv-item {
+      padding: 40px 36px;
+      background: rgba(255,255,255,0.03);
+      transition: var(--transition);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .adv-item:last-child { border-right: none; }
+
+    .adv-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad-primary);
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .adv-item:hover { background: rgba(255,255,255,0.05); }
+    .adv-item:hover::after { transform: scaleX(1); }
+
+    .adv-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+
+    .adv-item:hover .adv-icon {
+      background: rgba(91,107,255,0.2);
+      border-color: rgba(91,107,255,0.4);
+    }
+
+    .adv-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .adv-desc {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* ===========================
+       VISION / FUTURE SECTION
+    =========================== */
+    #vision {
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vision-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .vision-text {}
+
+    .vision-text .section-subtitle {
+      max-width: 100%;
+    }
+
+    .vision-quote {
+      margin-top: 32px;
+      padding: 24px 28px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border-left: 3px solid var(--accent-1);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vision-quote p {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .vision-visual {
+      position: relative;
+    }
+
+    .vision-roadmap {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .roadmap-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-3);
+      margin-bottom: 28px;
+    }
+
+    .roadmap-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .roadmap-item {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .roadmap-line-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .roadmap-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gray-4);
+      flex-shrink: 0;
+      margin-top: 4px;
+      transition: var(--transition);
+    }
+
+    .roadmap-item.done .roadmap-dot {
+      background: var(--grad-primary);
+      box-shadow: 0 0 0 4px rgba(91,107,255,0.15);
+    }
+
+    .roadmap-item.active .roadmap-dot {
+      background: var(--grad-gold);
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+    }
+
+    .roadmap-connector {
+      width: 1.5px;
+      flex: 1;
+      background: var(--gray-5);
+      margin: 4px 0;
+      min-height: 20px;
+    }
+
+    .roadmap-item.done .roadmap-connector { background: rgba(91,107,255,0.3); }
+
+    .roadmap-content {
+      padding-bottom: 24px;
+    }
+
+    .roadmap-year {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-1);
+      letter-spacing: 0.05em;
+    }
+
+    .roadmap-item.active .roadmap-year { color: var(--accent-gold); }
+
+    .roadmap-milestone {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--black);
+      margin-top: 2px;
+    }
+
+    .roadmap-item:not(.done):not(.active) .roadmap-milestone { color: var(--gray-3); }
+
+    /* ===========================
+       CONTACT SECTION
+    =========================== */
+    #contact {
+      background: var(--white);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info {}
+
+    .contact-channels {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-channel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--off-white);
+      border: 1px solid var(--gray-5);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .contact-channel:hover {
+      border-color: var(--accent-1);
+      background: rgba(91,107,255,0.04);
+      transform: translateX(6px);
+    }
+
+    .contact-channel-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .channel-email .contact-channel-icon { background: rgba(91,107,255,0.1); }
+    .channel-telegram .contact-channel-icon { background: rgba(14,165,233,0.1); }
+
+    .contact-channel-text {}
+
+    .contact-channel-label {
+      font-size: 0.8rem;
+      color: var(--gray-3);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .contact-channel-value {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--off-white);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      border: 1px solid var(--gray-5);
+    }
+
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-2);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--white);
+      border: 1.5px solid var(--gray-5);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.925rem;
+      color: var(--black);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 4px rgba(91,107,255,0.1);
+    }
+
+    .form-input::placeholder { color: var(--gray-4); }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 8px;
+      transition: var(--transition);
+    }
+
+    .form-submit:hover {
+      background: var(--dark-2);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 60px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-mark svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+
+    .footer-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+      max-width: 260px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.825rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.825rem;
+      color: rgba(255,255,255,0.35);
+      transition: var(--transition);
+    }
+
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      .about-inner, .vision-inner, .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 64px; }
+
+      .section { padding: 72px 0; }
+
+      .nav-links, .lang-switcher, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-title { font-size: clamp(2.4rem, 10vw, 3.8rem); }
+
+      .hero-stats { gap: 28px; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+
+      .advantages-grid { grid-template-columns: 1fr; }
+      .adv-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .adv-item:last-child { border-bottom: none; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+
+      .contact-form { padding: 28px 24px; }
+
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn-primary, .hero-actions .btn-outline { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       NAVIGATION
+  ============================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <div class="nav-logo-mark">
+            <svg viewBox="0 0 24 24"><path d="M12 2L4 7l8 5 8-5-8-5z"/><path d="M4 12l8 5 8-5"/><path d="M4 17l8 5 8-5"/></svg>
+          </div>
+          <span class="nav-logo-text">YAN<span> Holding</span></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#about" data-key="nav_about">Haqimizda</a>
+          <a href="#projects" data-key="nav_projects">Loyihalar</a>
+          <a href="#advantages" data-key="nav_advantages">Afzalliklar</a>
+          <a href="#vision" data-key="nav_vision">Vizyon</a>
+          <a href="#contact" class="nav-cta" data-key="nav_contact">Aloqa</a>
+        </div>
+
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile nav -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#about" data-key="nav_about">Haqimizda</a>
+    <a href="#projects" data-key="nav_projects">Loyihalar</a>
+    <a href="#advantages" data-key="nav_advantages">Afzalliklar</a>
+    <a href="#vision" data-key="nav_vision">Vizyon</a>
+    <a href="#contact" data-key="nav_contact">Aloqa</a>
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO SECTION
+  ============================ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-bg-orb hero-bg-orb-1"></div>
+      <div class="hero-bg-orb hero-bg-orb-2"></div>
+      <div class="hero-bg-orb hero-bg-orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <div class="hero-badge-dot">
+            <svg viewBox="0 0 12 12"><path d="M6 1l1.5 3 3.5.5-2.5 2.5.5 3.5L6 9l-3 1.5.5-3.5L1 4.5 4.5 4z"/></svg>
+          </div>
+          <span data-key="hero_badge">10 ta innovatsion loyiha</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-key="hero_title_1">Kelajakni</span><br>
+          <span class="line-grad">YAN Holding</span><br>
+          <span data-key="hero_title_2">bilan quring.</span>
+        </h1>
+
+        <p class="hero-tagline" data-key="hero_tagline">
+          Biznes, ta'lim, ko'chmas mulk, media va texnologiyalar — bitta ekotizimlarda birlashtirgan yetakchi kompaniya.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">
+            <span data-key="hero_cta_1">Loyihalarni ko'rish</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#about" class="btn-outline" data-key="hero_cta_2">Biz haqimizda</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">10<span class="plus">+</span></div>
+            <div class="hero-stat-label" data-key="stat_projects">Faol loyihalar</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">5<span class="plus">+</span></div>
+            <div class="hero-stat-label" data-key="stat_years">Yillik tajriba</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">50<span class="plus">K+</span></div>
+            <div class="hero-stat-label" data-key="stat_users">Foydalanuvchilar</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-number">3<span class="plus">+</span></div>
+            <div class="hero-stat-label" data-key="stat_countries">Mamlakatlar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="hero-scroll-text" data-key="scroll_text">Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================
+       ABOUT SECTION
+  ============================ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-inner">
+
+        <!-- Visual card -->
+        <div class="about-visual reveal">
+          <div class="about-card-main">
+            <div class="about-icon-grid">
+              <div class="about-icon-item blue">🗺️</div>
+              <div class="about-icon-item purple">🏠</div>
+              <div class="about-icon-item gold">📈</div>
+              <div class="about-icon-item green">🚀</div>
+              <div class="about-icon-item pink">🎯</div>
+              <div class="about-icon-item teal">💻</div>
+            </div>
+            <div class="about-card-stat">
+              <div class="about-card-stat-num">10+</div>
+              <div class="about-card-stat-label" data-key="about_card_stat">Turli sohalarda ishlayotgan loyihalarimiz Uzbekiston va undan tashqarida faoliyat ko'rsatmoqda.</div>
+            </div>
+          </div>
+          <div class="about-card-accent"></div>
+        </div>
+
+        <!-- Text -->
+        <div class="about-text">
+          <div class="reveal reveal-delay-1">
+            <div class="section-label" data-key="about_label">Biz haqimizda</div>
+            <h2 class="section-title"><span data-key="about_title_1">Innovatsiya va</span> <span class="grad" data-key="about_title_2">o'sish ekotizimi</span></h2>
+            <p class="section-subtitle" data-key="about_desc">YAN Holding — bu faqat kompaniya emas, bu kelajakka mo'ljallangan ekotizim. Biznes ko'rinarligi, ko'chmas mulk, forex ta'lim, marketing, media va dasturiy ta'minotni qamrab olgan 10 ta loyiha orqali biz O'zbekiston bozorini yangi darajaga olib chiqmoqdamiz.</p>
+          </div>
+
+          <div class="about-features reveal reveal-delay-2">
+            <div class="about-feature-item">
+              <div class="about-feature-icon">🌐</div>
+              <div class="about-feature-content">
+                <h4 data-key="about_f1_title">Keng qamrovli ekotizim</h4>
+                <p data-key="about_f1_desc">10 ta loyiha birlashib, biznes va texnologiya orasidagi to'siqni bartaraf etadi.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <div class="about-feature-icon">💡</div>
+              <div class="about-feature-content">
+                <h4 data-key="about_f2_title">Innovatsion yondashuv</h4>
+                <p data-key="about_f2_desc">Har bir loyiha zamonaviy texnologiyalar va kreativ strategiyalar asosida qurilgan.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <div class="about-feature-icon">📊</div>
+              <div class="about-feature-content">
+                <h4 data-key="about_f3_title">O'lchanadigan natijalar</h4>
+                <p data-key="about_f3_desc">Har bir qaror ma'lumotlarga asoslanadi va aniq natijalar ko'rsatkichlari bilan baholanadi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PROJECTS SECTION
+  ============================ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="projects-header reveal">
+        <div class="section-label" data-key="projects_label">Loyihalar</div>
+        <h2 class="section-title"><span data-key="projects_title_1">Bizning</span> <span class="grad" data-key="projects_title_2">ekotizim</span></h2>
+        <p class="section-subtitle" data-key="projects_subtitle">Har bir loyiha o'z sohasida yetakchi bo'lishga intiladi va yagona YAN Holding ekotizimining bir qismi hisoblanadi.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- BiznesXaritada -->
+         <a href="https://samandaraskarov.github.io/biznesxaritada-1/" target="_blank">
+          <div class="project-card pc-blue reveal reveal-delay-1" target="https://samandaraskarov.github.io/biznesxaritada-1/">
+          <div class="project-card-top">
+            <div class="project-icon">🗺️</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">BiznesXaritada</div>
+          <p class="project-desc" data-key="proj_1_desc">Biznesingizni xaritada ko'rsating. Google Maps va boshqa navigatsiya xizmatlari orqali mijozlaringiz sizni osongina topsin.</p>
+          <span class="project-tag" data-key="proj_tag_maps">Biznes vizibiliti</span>
+        </div>
+         </a>
+
+        <!-- UylarBormi -->
+         <a href="https://samandaraskarov.github.io/uylarbormi-5/" target="_blank">
+            <div class="project-card pc-purple reveal reveal-delay-2">
+          <div class="project-card-top">
+            <div class="project-icon">🏠</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">Uylarbormi</div>
+          <p class="project-desc" data-key="proj_2_desc">O'zbekistondagi ko'chmas mulk bozorini raqamlashtiradigan platforma. Uy sotish, ijaraga berish va topish endi juda oson.</p>
+          <span class="project-tag" data-key="proj_tag_realestate">Ko'chmas mulk</span>
+        </div>
+         </a>
+
+         <!-- ForexBek -->
+          <a href="https://samandaraskarov.github.io/forexbek-3/" target="_blank">
+            <div class="project-card pc-gold reveal reveal-delay-3">
+          <div class="project-card-top">
+            <div class="project-icon">📈</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">ForexBek</div>
+          <p class="project-desc" data-key="proj_3_desc">Professional forex ta'limi. Treyderlik asoslaridan tortib ilg'or strategiyalargacha — barcha daraja uchun kurslar.</p>
+          <span class="project-tag" data-key="proj_tag_forex">Forex ta'lim</span>
+        </div>
+          </a>
+        
+        <!-- BusinessBoost -->
+         <a href="https://samandaraskarov.github.io/businessboost-4/" target="_blank">
+            <div class="project-card pc-green reveal reveal-delay-1">
+          <div class="project-card-top">
+            <div class="project-icon">🚀</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">BusinessBoost</div>
+          <p class="project-desc" data-key="proj_4_desc">Biznesingizni o'stirish uchun to'liq xizmatlar to'plami. Strategiya, marketing, brending va ko'proq.</p>
+          <span class="project-tag" data-key="proj_tag_boost">Biznes o'sishi</span>
+        </div>
+         </a>
+
+        <!-- GetPro -->
+         <a href="https://samandaraskarov.github.io/getpro-2/" target="_blank">
+            <div class="project-card pc-pink reveal reveal-delay-2">
+          <div class="project-card-top">
+            <div class="project-icon">🎯</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">GetPro</div>
+          <p class="project-desc" data-key="proj_5_desc">Lead generation va digital marketing agentligi. To'g'ri auditoriyaga to'g'ri vaqtda yetib boring.</p>
+          <span class="project-tag" data-key="proj_tag_lead">Lead Generation</span>
+        </div>
+         </a>
+
+        <!-- Ortola -->
+         <a href="https://samandaraskarov.github.io/ortola-8/" target="_blank">
+            <div class="project-card pc-teal reveal reveal-delay-3">
+          <div class="project-card-top">
+            <div class="project-icon">✨</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">Ortola</div>
+          <p class="project-desc" data-key="proj_6_desc">Kreativ fikrlar va zamonaviy yechimlar o'rtasidagi ko'prik. Brending, dizayn va ijodiy strategiyalar markasi.</p>
+          <span class="project-tag" data-key="proj_tag_creative">Kreativ agency</span>
+        </div>
+         </a>
+
+
+         <!-- The Leaf Inc -->
+         <a href="https://samandaraskarov.github.io/theleafinc-6/" target="_blank">
+            <div class="project-card pc-indigo reveal reveal-delay-1">
+          <div class="project-card-top">
+            <div class="project-icon">💻</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">The Leaf Inc</div>
+          <p class="project-desc" data-key="proj_7_desc">Yuqori sifatli dasturiy ta'minot ishlab chiqish kompaniyasi. Web, mobile va enterprise yechimlar.</p>
+          <span class="project-tag" data-key="proj_tag_software">Software Engineering</span>
+        </div>
+         </a>
+
+        
+        <!-- KosmoSinf -->
+         <a href="https://samandaraskarov.github.io/kosmosinf-9/" target="_blank">
+            <div class="project-card pc-purple reveal reveal-delay-2">
+          <div class="project-card-top">
+            <div class="project-icon">📚</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">KosmoSinf</div>
+          <p class="project-desc" data-key="proj_8_desc">O'quvchilar uchun innovatsion ta'lim platformasi. Interaktiv darslar, testlar va real-time progress tracking.</p>
+          <span class="project-tag" data-key="proj_tag_edu">EdTech</span>
+        </div>
+         </a>
+        
+
+        <!-- InfoKasb -->
+         <a href="https://samandaraskarov.github.io/infokasb-10/" target="_blank">
+            <div class="project-card pc-orange reveal reveal-delay-3">
+          <div class="project-card-top">
+            <div class="project-icon">📚</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">InfoKasb</div>
+          <p class="project-desc" data-key="proj_9_desc">Kasb va ko'nikmalar platformasi. To'g'ri kasb tanlash, malaka oshirish va karyera rivojlantirish.</p>
+          <span class="project-tag" data-key="proj_tag_career">Karyera &amp; Ko'nikmalar</span>
+        </div>
+         </a>
+
+        
+         <!-- Jarchi.uz -->
+          <a href="https://samandaraskarov.github.io/jarchiuz-7/" target="_blank">
+            <div class="project-card pc-red reveal reveal-delay-1">
+          <div class="project-card-top">
+            <div class="project-icon">📰</div>
+            <div class="project-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+          </div>
+          <div class="project-name">Jarchi.uz</div>
+          <p class="project-desc" data-key="proj_10_desc">O'zbekiston yangiliklari va media platformasi. Tezkor, ishonchli va qiziqarli kontent yetkazib beruvchi.</p>
+          <span class="project-tag" data-key="proj_tag_media">Yangiliklar &amp; Media</span>
+        </div>
+          </a>
+        
+
+        
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       ADVANTAGES SECTION
+  ============================ -->
+  <section id="advantages" class="section">
+    <div class="adv-bg-dots"></div>
+    <div class="adv-bg-glow"></div>
+    <div class="container">
+      <div class="advantages-inner">
+        <div class="advantages-header reveal">
+          <div class="section-label" data-key="adv_label">Nima uchun YAN?</div>
+          <h2 class="section-title" style="color: white;"><span data-key="adv_title_1">YAN Holding bilan</span><br><span style="background: var(--grad-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" data-key="adv_title_2">g'alaba qozonish</span></h2>
+          <p class="section-subtitle" style="color: rgba(255,255,255,0.5); max-width: 540px;" data-key="adv_subtitle">Biz faqat mahsulot yaratmaymiz — biz ekotizimlar quramiz. Har bir qaror strategik, har bir qadam oldinga.</p>
+        </div>
+
+        <div class="advantages-grid">
+          <div class="adv-item reveal reveal-delay-1">
+            <div class="adv-icon">🏆</div>
+            <div class="adv-title" data-key="adv1_title">Soha yetakchiligi</div>
+            <p class="adv-desc" data-key="adv1_desc">Har bir loyihamiz o'z sohasida eng yaxshi tajribani taqdim etishga intiladi va bozorda raqobatchilardan ajralib turadi.</p>
+          </div>
+          <div class="adv-item reveal reveal-delay-2">
+            <div class="adv-icon">🔗</div>
+            <div class="adv-title" data-key="adv2_title">Sinergiya kuchi</div>
+            <p class="adv-desc" data-key="adv2_desc">10 ta loyiha birlashib ko'proq qiymat yaratadi. Ular bir-birini kuchaytirib, yagona ekotizim sifatida ishlaydi.</p>
+          </div>
+          <div class="adv-item reveal reveal-delay-3">
+            <div class="adv-icon">⚡</div>
+            <div class="adv-title" data-key="adv3_title">Tezlik va moslashuvchanlik</div>
+            <p class="adv-desc" data-key="adv3_desc">Bozor o'zgarishlariga tez javob bera oladigan agil tuzilmamiz bizga har doim oldinda bo'lish imkonini beradi.</p>
+          </div>
+          <div class="adv-item reveal reveal-delay-4">
+            <div class="adv-icon">🌱</div>
+            <div class="adv-title" data-key="adv4_title">Barqaror o'sish</div>
+            <p class="adv-desc" data-key="adv4_desc">Qisqa muddatli natijalar emas — uzoq muddatli barqaror o'sish strategiyasi bilan har doim oldinga qaraymiz.</p>
+          </div>
+          <div class="adv-item reveal reveal-delay-5">
+            <div class="adv-icon">🤝</div>
+            <div class="adv-title" data-key="adv5_title">Ishonchli hamkorlik</div>
+            <p class="adv-desc" data-key="adv5_desc">Shaffoflik, halollik va uzoq muddatli munosabatlar — bu bizning har bir hamkorimizga beradigan va'damiz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       VISION SECTION
+  ============================ -->
+  <section id="vision" class="section">
+    <div class="container">
+      <div class="vision-inner">
+        <div class="vision-text reveal">
+          <div class="section-label" data-key="vision_label">Kelajak</div>
+          <h2 class="section-title"><span data-key="vision_title_1">Biz qurayotgan</span> <span class="grad" data-key="vision_title_2">dunyo</span></h2>
+          <p class="section-subtitle" data-key="vision_desc">YAN Holding 2030 yilgacha Markaziy Osiyoning yetakchi texnologiya ekotizimlaridan biriga aylanishni maqsad qiladi. Biz faqat O'zbekiston bozori uchun emas, global miqyosda raqobat qila oladigan mahsulotlar yaratamiz.</p>
+
+          <div class="vision-quote">
+            <p data-key="vision_quote">"Kelajakni bashorat qilishning eng yaxshi yo'li — uni yaratish."</p>
+          </div>
+        </div>
+
+        <div class="vision-visual reveal reveal-delay-2">
+          <div class="vision-roadmap">
+            <div class="roadmap-title" data-key="roadmap_title">YAN Holding yo'l xaritasi</div>
+            <div class="roadmap-items">
+
+              <div class="roadmap-item done">
+                <div class="roadmap-line-col">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-connector"></div>
+                </div>
+                <div class="roadmap-content">
+                  <div class="roadmap-year">2020 – 2022</div>
+                  <div class="roadmap-milestone" data-key="road1">Asosiy loyihalar tashkil etildi</div>
+                </div>
+              </div>
+
+              <div class="roadmap-item done">
+                <div class="roadmap-line-col">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-connector"></div>
+                </div>
+                <div class="roadmap-content">
+                  <div class="roadmap-year">2022 – 2024</div>
+                  <div class="roadmap-milestone" data-key="road2">Bozorni kengaytirish va foydalanuvchi bazasini yaratish</div>
+                </div>
+              </div>
+
+              <div class="roadmap-item active">
+                <div class="roadmap-line-col">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-connector"></div>
+                </div>
+                <div class="roadmap-content">
+                  <div class="roadmap-year">2025 – 2026 ✦ Hozir</div>
+                  <div class="roadmap-milestone" data-key="road3">Ekotizimni birlashtirish va miqyosni kengaytirish</div>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-line-col">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-connector"></div>
+                </div>
+                <div class="roadmap-content">
+                  <div class="roadmap-year">2027 – 2028</div>
+                  <div class="roadmap-milestone" data-key="road4">Mintaqaviy kengayish: Qozog'iston, Rossiya</div>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-line-col">
+                  <div class="roadmap-dot"></div>
+                </div>
+                <div class="roadmap-content">
+                  <div class="roadmap-year">2029 – 2030</div>
+                  <div class="roadmap-milestone" data-key="road5">Global miqyosda raqobat qila oladigan ekotizim</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CONTACT SECTION
+  ============================ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-info reveal">
+          <div class="section-label" data-key="contact_label">Aloqa</div>
+          <h2 class="section-title"><span data-key="contact_title_1">Hamkorlik</span> <span class="grad" data-key="contact_title_2">boshlaylik</span></h2>
+          <p class="section-subtitle" data-key="contact_desc">Savol, taklif yoki hamkorlik takliflari uchun biz bilan bog'laning. Jamoamiz 24 soat ichida javob beradi.</p>
+
+          <div class="contact-channels">
+            <a href="mailto:info@yanholding.uz" class="contact-channel channel-email">
+              <div class="contact-channel-icon">✉️</div>
+              <div class="contact-channel-text">
+                <div class="contact-channel-label" data-key="contact_email_label">Email</div>
+                <div class="contact-channel-value">info@yanholding.uz</div>
+              </div>
+            </a>
+            <a href="https://t.me/yanholding" class="contact-channel channel-telegram">
+              <div class="contact-channel-icon">✈️</div>
+              <div class="contact-channel-text">
+                <div class="contact-channel-label">Telegram</div>
+                <div class="contact-channel-value">@yanholding</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form reveal reveal-delay-2">
+          <h3 data-key="form_title">Xabar yuborish</h3>
+          <div class="form-group">
+            <label class="form-label" data-key="form_name_label">Ismingiz</label>
+            <input type="text" class="form-input" data-key-placeholder="form_name_ph" placeholder="Ismingizni kiriting" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-key="form_email_label">Email</label>
+            <input type="email" class="form-input" data-key-placeholder="form_email_ph" placeholder="email@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-key="form_msg_label">Xabar</label>
+            <textarea class="form-input" rows="4" data-key-placeholder="form_msg_ph" placeholder="Xabaringizni yozing..."></textarea>
+          </div>
+          <button class="form-submit" data-key="form_submit">Yuborish →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+  ============================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-mark">
+              <svg viewBox="0 0 24 24"><path d="M12 2L4 7l8 5 8-5-8-5z"/><path d="M4 12l8 5 8-5"/><path d="M4 17l8 5 8-5"/></svg>
+            </div>
+            <span class="footer-logo-text">YAN Holding</span>
+          </div>
+          <p class="footer-tagline" data-key="footer_tagline">Innovatsiya, o'sish va kelajak — bitta ekotizimda.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-key="footer_col_projects">Loyihalar</div>
+          <div class="footer-links">
+            <a href="#">BiznesXaritada</a>
+            <a href="#">Uylarbormi</a>
+            <a href="#">ForexBek</a>
+            <a href="#">BusinessBoost</a>
+            <a href="#">GetPro</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-key="footer_col_more">Ko'proq</div>
+          <div class="footer-links">
+            <a href="#">Ortola</a>
+            <a href="#">The Leaf Inc</a>
+            <a href="#">KosmoSinf</a>
+            <a href="#">InfoKasb</a>
+            <a href="#">Jarchi.uz</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-key="footer_col_company">Kompaniya</div>
+          <div class="footer-links">
+            <a href="#about" data-key="footer_about">Haqimizda</a>
+            <a href="#vision" data-key="footer_vision">Vizyon</a>
+            <a href="#contact" data-key="footer_contact">Aloqa</a>
+            <a href="#" data-key="footer_privacy">Maxfiylik siyosati</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          © <span id="year"></span> YAN Holding. <span data-key="footer_rights">Barcha huquqlar himoyalangan.</span>
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#" data-key="footer_terms">Foydalanish shartlari</a>
+          <a href="#" data-key="footer_privacy_link">Maxfiylik</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================
+       JAVASCRIPT
+  ============================ -->
+  <script>
+    // ============================================================
+    // TRANSLATIONS OBJECT
+    // All UI text in Uzbek, Russian and English
+    // ============================================================
+    const translations = {
+      uz: {
+        nav_about: "Haqimizda",
+        nav_projects: "Loyihalar",
+        nav_advantages: "Afzalliklar",
+        nav_vision: "Vizyon",
+        nav_contact: "Aloqa",
+
+        hero_badge: "10 ta innovatsion loyiha",
+        hero_title_1: "Kelajakni",
+        hero_title_2: "bilan quring.",
+        hero_tagline: "Biznes, ta'lim, ko'chmas mulk, media va texnologiyalar — bitta ekotizimlarda birlashtirgan yetakchi kompaniya.",
+        hero_cta_1: "Loyihalarni ko'rish",
+        hero_cta_2: "Biz haqimizda",
+        stat_projects: "Faol loyihalar",
+        stat_years: "Yillik tajriba",
+        stat_users: "Foydalanuvchilar",
+        stat_countries: "Mamlakatlar",
+        scroll_text: "Scroll",
+
+        about_label: "Biz haqimizda",
+        about_title_1: "Innovatsiya va",
+        about_title_2: "o'sish ekotizimi",
+        about_desc: "YAN Holding — bu faqat kompaniya emas, bu kelajakka mo'ljallangan ekotizim. Biznes ko'rinarligi, ko'chmas mulk, forex ta'lim, marketing, media va dasturiy ta'minotni qamrab olgan 10 ta loyiha orqali biz O'zbekiston bozorini yangi darajaga olib chiqmoqdamiz.",
+        about_card_stat: "Turli sohalarda ishlayotgan loyihalarimiz Uzbekiston va undan tashqarida faoliyat ko'rsatmoqda.",
+        about_f1_title: "Keng qamrovli ekotizim",
+        about_f1_desc: "10 ta loyiha birlashib, biznes va texnologiya orasidagi to'siqni bartaraf etadi.",
+        about_f2_title: "Innovatsion yondashuv",
+        about_f2_desc: "Har bir loyiha zamonaviy texnologiyalar va kreativ strategiyalar asosida qurilgan.",
+        about_f3_title: "O'lchanadigan natijalar",
+        about_f3_desc: "Har bir qaror ma'lumotlarga asoslanadi va aniq natijalar ko'rsatkichlari bilan baholanadi.",
+
+        projects_label: "Loyihalar",
+        projects_title_1: "Bizning",
+        projects_title_2: "ekotizim",
+        projects_subtitle: "Har bir loyiha o'z sohasida yetakchi bo'lishga intiladi va yagona YAN Holding ekotizimining bir qismi hisoblanadi.",
+        proj_1_desc: "Biznesingizni xaritada ko'rsating. Google Maps va boshqa navigatsiya xizmatlari orqali mijozlaringiz sizni osongina topsin.",
+        proj_2_desc: "O'zbekistondagi ko'chmas mulk bozorini raqamlashtiradigan platforma. Uy sotish, ijaraga berish va topish endi juda oson.",
+        proj_3_desc: "Professional forex ta'limi. Treyderlik asoslaridan tortib ilg'or strategiyalargacha — barcha daraja uchun kurslar.",
+        proj_4_desc: "Biznesingizni o'stirish uchun to'liq xizmatlar to'plami. Strategiya, marketing, brending va ko'proq.",
+        proj_5_desc: "Lead generation va digital marketing agentligi. To'g'ri auditoriyaga to'g'ri vaqtda yetib boring.",
+        proj_6_desc: "Kreativ fikrlar va zamonaviy yechimlar o'rtasidagi ko'prik. Brending, dizayn va ijodiy strategiyalar markasi.",
+        proj_7_desc: "Yuqori sifatli dasturiy ta'minot ishlab chiqish kompaniyasi. Web, mobile va enterprise yechimlar.",
+        proj_8_desc: "O'quvchilar uchun innovatsion ta'lim platformasi. Interaktiv darslar, testlar va real-time progress tracking.",
+        proj_9_desc: "Kasb va ko'nikmalar platformasi. To'g'ri kasb tanlash, malaka oshirish va karyera rivojlantirish.",
+        proj_10_desc: "O'zbekiston yangiliklari va media platformasi. Tezkor, ishonchli va qiziqarli kontent yetkazib beruvchi.",
+        proj_tag_maps: "Biznes vizibiliti",
+        proj_tag_realestate: "Ko'chmas mulk",
+        proj_tag_forex: "Forex ta'lim",
+        proj_tag_boost: "Biznes o'sishi",
+        proj_tag_lead: "Lead Generation",
+        proj_tag_creative: "Kreativ agency",
+        proj_tag_software: "Software Engineering",
+        proj_tag_edu: "EdTech",
+        proj_tag_career: "Karyera & Ko'nikmalar",
+        proj_tag_media: "Yangiliklar & Media",
+
+        adv_label: "Nima uchun YAN?",
+        adv_title_1: "YAN Holding bilan",
+        adv_title_2: "g'alaba qozonish",
+        adv_subtitle: "Biz faqat mahsulot yaratmaymiz — biz ekotizimlar quramiz. Har bir qaror strategik, har bir qadam oldinga.",
+        adv1_title: "Soha yetakchiligi",
+        adv1_desc: "Har bir loyihamiz o'z sohasida eng yaxshi tajribani taqdim etishga intiladi va bozorda raqobatchilardan ajralib turadi.",
+        adv2_title: "Sinergiya kuchi",
+        adv2_desc: "10 ta loyiha birlashib ko'proq qiymat yaratadi. Ular bir-birini kuchaytirib, yagona ekotizim sifatida ishlaydi.",
+        adv3_title: "Tezlik va moslashuvchanlik",
+        adv3_desc: "Bozor o'zgarishlariga tez javob bera oladigan agil tuzilmamiz bizga har doim oldinda bo'lish imkonini beradi.",
+        adv4_title: "Barqaror o'sish",
+        adv4_desc: "Qisqa muddatli natijalar emas — uzoq muddatli barqaror o'sish strategiyasi bilan har doim oldinga qaraymiz.",
+        adv5_title: "Ishonchli hamkorlik",
+        adv5_desc: "Shaffoflik, halollik va uzoq muddatli munosabatlar — bu bizning har bir hamkorimizga beradigan va'damiz.",
+
+        vision_label: "Kelajak",
+        vision_title_1: "Biz qurayotgan",
+        vision_title_2: "dunyo",
+        vision_desc: "YAN Holding 2030 yilgacha Markaziy Osiyoning yetakchi texnologiya ekotizimlaridan biriga aylanishni maqsad qiladi. Biz faqat O'zbekiston bozori uchun emas, global miqyosda raqobat qila oladigan mahsulotlar yaratamiz.",
+        vision_quote: "\"Kelajakni bashorat qilishning eng yaxshi yo'li — uni yaratish.\"",
+        roadmap_title: "YAN Holding yo'l xaritasi",
+        road1: "Asosiy loyihalar tashkil etildi",
+        road2: "Bozorni kengaytirish va foydalanuvchi bazasini yaratish",
+        road3: "Ekotizimni birlashtirish va miqyosni kengaytirish",
+        road4: "Mintaqaviy kengayish: Qozog'iston, Rossiya",
+        road5: "Global miqyosda raqobat qila oladigan ekotizim",
+
+        contact_label: "Aloqa",
+        contact_title_1: "Hamkorlik",
+        contact_title_2: "boshlaylik",
+        contact_desc: "Savol, taklif yoki hamkorlik takliflari uchun biz bilan bog'laning. Jamoamiz 24 soat ichida javob beradi.",
+        contact_email_label: "Email",
+        form_title: "Xabar yuborish",
+        form_name_label: "Ismingiz",
+        form_name_ph: "Ismingizni kiriting",
+        form_email_label: "Email",
+        form_email_ph: "email@example.com",
+        form_msg_label: "Xabar",
+        form_msg_ph: "Xabaringizni yozing...",
+        form_submit: "Yuborish →",
+
+        footer_tagline: "Innovatsiya, o'sish va kelajak — bitta ekotizimda.",
+        footer_col_projects: "Loyihalar",
+        footer_col_more: "Ko'proq",
+        footer_col_company: "Kompaniya",
+        footer_about: "Haqimizda",
+        footer_vision: "Vizyon",
+        footer_contact: "Aloqa",
+        footer_privacy: "Maxfiylik siyosati",
+        footer_rights: "Barcha huquqlar himoyalangan.",
+        footer_terms: "Foydalanish shartlari",
+        footer_privacy_link: "Maxfiylik",
+      },
+
+      ru: {
+        nav_about: "О нас",
+        nav_projects: "Проекты",
+        nav_advantages: "Преимущества",
+        nav_vision: "Видение",
+        nav_contact: "Контакт",
+
+        hero_badge: "10 инновационных проектов",
+        hero_title_1: "Строй будущее",
+        hero_title_2: "вместе с нами.",
+        hero_tagline: "Бизнес, образование, недвижимость, медиа и технологии — в едином экосистеме передовой компании.",
+        hero_cta_1: "Смотреть проекты",
+        hero_cta_2: "О компании",
+        stat_projects: "Активных проектов",
+        stat_years: "Лет опыта",
+        stat_users: "Пользователей",
+        stat_countries: "Страны",
+        scroll_text: "Прокрутить",
+
+        about_label: "О нас",
+        about_title_1: "Экосистема",
+        about_title_2: "инноваций и роста",
+        about_desc: "YAN Holding — это не просто компания, это экосистема, направленная в будущее. Через 10 проектов, охватывающих бизнес-видимость, недвижимость, обучение форексу, маркетинг, медиа и разработку ПО, мы выводим рынок Узбекистана на новый уровень.",
+        about_card_stat: "Наши проекты активно работают в Узбекистане и за его пределами.",
+        about_f1_title: "Широкая экосистема",
+        about_f1_desc: "10 проектов объединяются, устраняя барьеры между бизнесом и технологиями.",
+        about_f2_title: "Инновационный подход",
+        about_f2_desc: "Каждый проект основан на современных технологиях и креативных стратегиях.",
+        about_f3_title: "Измеримые результаты",
+        about_f3_desc: "Каждое решение основано на данных и оценивается по чётким показателям результативности.",
+
+        projects_label: "Проекты",
+        projects_title_1: "Наша",
+        projects_title_2: "экосистема",
+        projects_subtitle: "Каждый проект стремится стать лидером в своей отрасли и является частью единой экосистемы YAN Holding.",
+        proj_1_desc: "Покажите свой бизнес на карте. Позвольте клиентам легко найти вас через Google Maps и другие навигационные сервисы.",
+        proj_2_desc: "Платформа для цифровизации рынка недвижимости Узбекистана. Продажа, аренда и поиск жилья стали проще.",
+        proj_3_desc: "Профессиональное форекс-образование. Курсы от основ трейдинга до продвинутых стратегий — для всех уровней.",
+        proj_4_desc: "Полный набор услуг для роста вашего бизнеса. Стратегия, маркетинг, брендинг и многое другое.",
+        proj_5_desc: "Агентство лидогенерации и digital-маркетинга. Достигайте нужной аудитории в нужное время.",
+        proj_6_desc: "Мост между креативными идеями и современными решениями. Бренд для брендинга, дизайна и творческих стратегий.",
+        proj_7_desc: "Компания по разработке высококачественного программного обеспечения. Web, mobile и корпоративные решения.",
+        proj_8_desc: "Инновационная образовательная платформа для учащихся. Интерактивные уроки, тесты и отслеживание прогресса в реальном времени.",
+        proj_9_desc: "Платформа для развития карьеры и навыков. Правильный выбор профессии, повышение квалификации и карьерный рост.",
+        proj_10_desc: "Новостная и медиаплатформа Узбекистана. Быстрые, надёжные и интересные новости.",
+        proj_tag_maps: "Бизнес-видимость",
+        proj_tag_realestate: "Недвижимость",
+        proj_tag_forex: "Форекс-обучение",
+        proj_tag_boost: "Рост бизнеса",
+        proj_tag_lead: "Лидогенерация",
+        proj_tag_creative: "Креативное агентство",
+        proj_tag_software: "Разработка ПО",
+        proj_tag_edu: "EdTech",
+        proj_tag_career: "Карьера и навыки",
+        proj_tag_media: "Новости и медиа",
+
+        adv_label: "Почему YAN?",
+        adv_title_1: "Побеждайте вместе",
+        adv_title_2: "с YAN Holding",
+        adv_subtitle: "Мы создаём не просто продукты — мы строим экосистемы. Каждое решение стратегично, каждый шаг — вперёд.",
+        adv1_title: "Лидерство в отрасли",
+        adv1_desc: "Каждый наш проект стремится предоставить лучший опыт в своей нише и выделяться на рынке среди конкурентов.",
+        adv2_title: "Сила синергии",
+        adv2_desc: "10 проектов вместе создают больше ценности. Они усиливают друг друга, работая как единая экосистема.",
+        adv3_title: "Скорость и гибкость",
+        adv3_desc: "Наша agile-структура позволяет быстро реагировать на изменения рынка и всегда оставаться впереди.",
+        adv4_title: "Устойчивый рост",
+        adv4_desc: "Не краткосрочные результаты — долгосрочная устойчивая стратегия роста, всегда смотрящая вперёд.",
+        adv5_title: "Надёжное партнёрство",
+        adv5_desc: "Прозрачность, честность и долгосрочные отношения — это наше обещание каждому партнёру.",
+
+        vision_label: "Будущее",
+        vision_title_1: "Мир, который",
+        vision_title_2: "мы строим",
+        vision_desc: "YAN Holding ставит цель стать одной из ведущих технологических экосистем Центральной Азии к 2030 году. Мы создаём продукты, способные конкурировать не только на рынке Узбекистана, но и на глобальном уровне.",
+        vision_quote: "\"Лучший способ предсказать будущее — создать его.\"",
+        roadmap_title: "Дорожная карта YAN Holding",
+        road1: "Запуск ключевых проектов",
+        road2: "Расширение рынка и формирование базы пользователей",
+        road3: "Интеграция экосистемы и масштабирование",
+        road4: "Региональная экспансия: Казахстан, Россия",
+        road5: "Экосистема, конкурентоспособная на глобальном уровне",
+
+        contact_label: "Контакт",
+        contact_title_1: "Начнём",
+        contact_title_2: "сотрудничество",
+        contact_desc: "Свяжитесь с нами по вопросам, предложениям или деловому партнёрству. Наша команда ответит в течение 24 часов.",
+        contact_email_label: "Электронная почта",
+        form_title: "Отправить сообщение",
+        form_name_label: "Ваше имя",
+        form_name_ph: "Введите ваше имя",
+        form_email_label: "Email",
+        form_email_ph: "email@example.com",
+        form_msg_label: "Сообщение",
+        form_msg_ph: "Напишите ваше сообщение...",
+        form_submit: "Отправить →",
+
+        footer_tagline: "Инновации, рост и будущее — в единой экосистеме.",
+        footer_col_projects: "Проекты",
+        footer_col_more: "Ещё",
+        footer_col_company: "Компания",
+        footer_about: "О нас",
+        footer_vision: "Видение",
+        footer_contact: "Контакт",
+        footer_privacy: "Политика конфиденциальности",
+        footer_rights: "Все права защищены.",
+        footer_terms: "Условия использования",
+        footer_privacy_link: "Конфиденциальность",
+      },
+
+      en: {
+        nav_about: "About",
+        nav_projects: "Projects",
+        nav_advantages: "Why YAN",
+        nav_vision: "Vision",
+        nav_contact: "Contact",
+
+        hero_badge: "10 innovative projects",
+        hero_title_1: "Build the future",
+        hero_title_2: "with us.",
+        hero_tagline: "Business, education, real estate, media and technology — united in one forward-thinking ecosystem.",
+        hero_cta_1: "Explore Projects",
+        hero_cta_2: "About Us",
+        stat_projects: "Active projects",
+        stat_years: "Years of experience",
+        stat_users: "Users",
+        stat_countries: "Countries",
+        scroll_text: "Scroll",
+
+        about_label: "About Us",
+        about_title_1: "An ecosystem of",
+        about_title_2: "innovation & growth",
+        about_desc: "YAN Holding is not just a company — it's a future-focused ecosystem. Through 10 projects spanning business visibility, real estate, forex education, marketing, media and software development, we are taking the Uzbekistan market to the next level.",
+        about_card_stat: "Our projects are actively operating across Uzbekistan and beyond its borders.",
+        about_f1_title: "Broad ecosystem",
+        about_f1_desc: "10 projects combined, breaking barriers between business and technology.",
+        about_f2_title: "Innovative approach",
+        about_f2_desc: "Each project is built on cutting-edge technology and creative strategies.",
+        about_f3_title: "Measurable results",
+        about_f3_desc: "Every decision is data-driven and measured against clear performance metrics.",
+
+        projects_label: "Projects",
+        projects_title_1: "Our",
+        projects_title_2: "ecosystem",
+        projects_subtitle: "Each project strives to lead in its sector and is an integral part of the unified YAN Holding ecosystem.",
+        proj_1_desc: "Put your business on the map. Let customers easily find you through Google Maps and other navigation services.",
+        proj_2_desc: "A platform digitalising Uzbekistan's real estate market. Selling, renting and finding a home has never been easier.",
+        proj_3_desc: "Professional forex education. From trading basics to advanced strategies — courses for every level.",
+        proj_4_desc: "A complete suite of services to grow your business. Strategy, marketing, branding and more.",
+        proj_5_desc: "Lead generation and digital marketing agency. Reach the right audience at the right time.",
+        proj_6_desc: "A bridge between creative ideas and modern solutions. A brand for branding, design and creative strategies.",
+        proj_7_desc: "A high-quality software engineering company. Web, mobile and enterprise solutions.",
+        proj_8_desc: "An innovative learning platform for students. Interactive lessons, quizzes and real-time progress tracking.",
+        proj_9_desc: "A career and skills platform. Choose the right profession, upskill and accelerate your career.",
+        proj_10_desc: "Uzbekistan's news and media platform. Fast, trustworthy and engaging content delivery.",
+        proj_tag_maps: "Business Visibility",
+        proj_tag_realestate: "Real Estate",
+        proj_tag_forex: "Forex Education",
+        proj_tag_boost: "Business Growth",
+        proj_tag_lead: "Lead Generation",
+        proj_tag_creative: "Creative Agency",
+        proj_tag_software: "Software Engineering",
+        proj_tag_edu: "EdTech",
+        proj_tag_career: "Career & Skills",
+        proj_tag_media: "News & Media",
+
+        adv_label: "Why YAN?",
+        adv_title_1: "Win with",
+        adv_title_2: "YAN Holding",
+        adv_subtitle: "We don't just build products — we build ecosystems. Every decision is strategic, every step is forward.",
+        adv1_title: "Industry leadership",
+        adv1_desc: "Each of our projects strives to deliver the best experience in its niche and stand out from competitors in the market.",
+        adv2_title: "Power of synergy",
+        adv2_desc: "10 projects together create more value. They amplify each other, operating as a unified ecosystem.",
+        adv3_title: "Speed & agility",
+        adv3_desc: "Our agile structure enables us to respond quickly to market changes and always stay ahead of the curve.",
+        adv4_title: "Sustainable growth",
+        adv4_desc: "Not short-term wins — a long-term sustainable growth strategy that always looks forward.",
+        adv5_title: "Trusted partnership",
+        adv5_desc: "Transparency, integrity and long-term relationships — that is our promise to every partner.",
+
+        vision_label: "Future",
+        vision_title_1: "The world",
+        vision_title_2: "we are building",
+        vision_desc: "YAN Holding aims to become one of Central Asia's leading technology ecosystems by 2030. We build products capable of competing not just in the Uzbekistan market, but on a global scale.",
+        vision_quote: "\"The best way to predict the future is to create it.\"",
+        roadmap_title: "YAN Holding Roadmap",
+        road1: "Core projects established",
+        road2: "Market expansion and user base creation",
+        road3: "Ecosystem integration and scaling",
+        road4: "Regional expansion: Kazakhstan, Russia",
+        road5: "Globally competitive ecosystem",
+
+        contact_label: "Contact",
+        contact_title_1: "Let's start",
+        contact_title_2: "a partnership",
+        contact_desc: "Get in touch for questions, suggestions or partnership proposals. Our team will respond within 24 hours.",
+        contact_email_label: "Email",
+        form_title: "Send a message",
+        form_name_label: "Your name",
+        form_name_ph: "Enter your name",
+        form_email_label: "Email",
+        form_email_ph: "email@example.com",
+        form_msg_label: "Message",
+        form_msg_ph: "Write your message...",
+        form_submit: "Send →",
+
+        footer_tagline: "Innovation, growth and the future — in one ecosystem.",
+        footer_col_projects: "Projects",
+        footer_col_more: "More",
+        footer_col_company: "Company",
+        footer_about: "About",
+        footer_vision: "Vision",
+        footer_contact: "Contact",
+        footer_privacy: "Privacy Policy",
+        footer_rights: "All rights reserved.",
+        footer_terms: "Terms of Use",
+        footer_privacy_link: "Privacy",
+      }
+    };
+
+    // ============================================================
+    // LANGUAGE SWITCHER
+    // ============================================================
+    let currentLang = 'uz';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+
+      // Update all elements with data-key attribute
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      // Update placeholders
+      document.querySelectorAll('[data-key-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-key-placeholder');
+        if (t[key] !== undefined) {
+          el.placeholder = t[key];
+        }
+      });
+
+      // Update all lang buttons across desktop and mobile
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      // Update html lang attribute
+      document.documentElement.lang = lang;
+    }
+
+    // Bind language buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setLang(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // ============================================================
+    // NAVBAR SCROLL EFFECT
+    // ============================================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ============================================================
+    // HAMBURGER MENU
+    // ============================================================
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    // Close mobile nav when clicking a link
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+      });
+    });
+
+    // ============================================================
+    // SCROLL REVEAL (IntersectionObserver)
+    // ============================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Keep observing for potential re-entry (optional)
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ============================================================
+    // FOOTER YEAR
+    // ============================================================
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ============================================================
+    // SMOOTH ACTIVE LINK ON SCROLL
+    // ============================================================
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${id}` ? 'var(--black)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // ============================================================
+    // FORM SUBMIT (demo)
+    // ============================================================
+    document.querySelector('.form-submit').addEventListener('click', function() {
+      const t = translations[currentLang];
+      const btn = this;
+      const original = btn.textContent;
+      btn.textContent = '✓ OK';
+      btn.style.background = '#16a34a';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+      }, 2500);
+    });
+
+    // ============================================================
+    // STAGGERED card hover — subtle tilt effect
+    // ============================================================
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+        card.style.transform = `translateY(-6px) rotateX(${y}deg) rotateY(${x}deg)`;
+        card.style.transition = 'transform 0.1s ease';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'var(--transition)';
+      });
+    });
+  </script>
+</body>
+</html>
